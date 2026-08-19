@@ -85,11 +85,6 @@ func (p *Postgres) ListMeasurementJobs(ctx context.Context, offset, limit int, c
 func (p *Postgres) DueDriftAlerts(ctx context.Context, before time.Time, limit int) ([]DriftAlertInput, error) {
 	return dueDriftAlerts(ctx, p.pool, before, limit)
 }
-
-func (p *Postgres) DueDriftAlertsDetached(ctx context.Context, before time.Time, limit int) ([]DriftAlertInput, error) {
-	detached := context.WithoutCancel(ctx)
-	return dueDriftAlerts(detached, p.pool, before, limit)
-}
 func (p *Postgres) WriteAudit(ctx context.Context, in AuditInput) error {
 	return writeAudit(ctx, p.pool, in)
 }

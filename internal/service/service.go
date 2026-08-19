@@ -300,11 +300,6 @@ func (s *Service) ListMeasurementJobs(ctx context.Context, offset, limit int, ca
 }
 
 func (s *Service) DueDriftAlerts(ctx context.Context, before time.Time, limit int) ([]repository.DriftAlertInput, error) {
-	if detached, ok := s.repo.(interface {
-		DueDriftAlertsDetached(context.Context, time.Time, int) ([]repository.DriftAlertInput, error)
-	}); ok {
-		return detached.DueDriftAlertsDetached(ctx, before, limit)
-	}
 	return s.repo.DueDriftAlerts(ctx, before, limit)
 }
 
